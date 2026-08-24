@@ -1,56 +1,13 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>محاسبه‌گر قیمت طلای ۱۸ عیار</title>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
-</head>
-<body>
-  <main class="calculator">
-    <h1>محاسبه‌گر طلای ۱۸ عیار</h1>
-    <p class="subtitle">قیمت تقریبی هر گرم طلا را با نرخ انس جهانی و دلار محاسبه کنید.</p>
-
-    <form id="goldForm">
-      <div class="grid">
-        <div>
-          <label for="ounce">قیمت انس جهانی (دلار)</label>
-          <input id="ounce" type="number" inputmode="decimal" min="0" step="any" placeholder="مثلاً 3300" required>
-          <div class="live-price">
-            <button id="refreshOunce" class="refresh-button" type="button">دریافت قیمت لحظه‌ای</button>
-            <span id="ounceStatus" class="price-status" role="status" aria-live="polite"></span>
-          </div>
-        </div>
-        <div>
-          <label for="dollar">نرخ هر دلار</label>
-          <input id="dollar" type="text" inputmode="numeric" autocomplete="off" placeholder="مثلاً 100,000" required>
-        </div>
-        <div>
-          <label for="currency">واحد نرخ دلار</label>
-          <select id="currency">
-            <option value="تومان">تومان</option>
-            <option value="ریال">ریال</option>
-          </select>
-        </div>
-        <div>
-          <label for="weight">وزن موردنظر (گرم)</label>
-          <input id="weight" type="number" inputmode="decimal" min="0.001" step="any" value="1" required>
-        </div>
-      </div>
-
-      <button type="submit">محاسبه قیمت</button>
-      <p id="error" class="error" role="alert"></p>
-    </form>
-
-    <section class="result" aria-live="polite">
-      <span id="resultLabel">قیمت تقریبی یک گرم طلای ۱۸ عیار</span>
-      <strong id="resultValue">—</strong>
-    </section>
-
-    <p class="formula">فرمول: (انس جهانی × نرخ دلار ÷ ۳۱٫۱۰۳۵) × ۰٫۷۵ × وزن</p>
-    <p class="note">این مبلغ ارزش تقریبی طلای خام است و اجرت ساخت، سود فروشنده، مالیات و حباب بازار را شامل نمی‌شود.</p>
-  </main>
-
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#11100d" />
+    <title>محاسبه‌گر قیمت طلا و نقره</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

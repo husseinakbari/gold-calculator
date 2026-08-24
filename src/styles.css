@@ -1,6 +1,6 @@
 @font-face {
   font-family: "IRANSansX";
-  src: url("./iransansx-variable.woff") format("woff");
+  src: url("../iransansx-variable.woff") format("woff");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -8,44 +8,88 @@
 
 :root {
   color-scheme: dark;
-  --bg: #11100d;
-  --card: rgba(34, 30, 21, 0.94);
-  --field: #191711;
-  --gold: #f3c65f;
-  --gold-light: #ffe7a6;
-  --text: #fffaf0;
-  --muted: #bdb49f;
-  --border: rgba(243, 198, 95, 0.22);
-  --danger: #ff9292;
+  font-family: "IRANSansX", Tahoma, Arial, sans-serif;
+  color: #fffaf0;
+  background: #11100d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input { font: inherit; }
+
+#root {
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 24px;
-  font-family: "IRANSansX", Tahoma, Arial, sans-serif;
-  color: var(--text);
   background:
     radial-gradient(circle at 50% 0%, rgba(243, 198, 95, 0.14), transparent 38%),
-    linear-gradient(145deg, #080807, var(--bg));
+    linear-gradient(145deg, #080807, #11100d);
 }
 
 .calculator {
+  --accent: #f3c65f;
+  --accent-light: #ffe7a6;
+  --accent-rgb: 243, 198, 95;
+  --card: rgba(34, 30, 21, 0.94);
+  --field: #191711;
+  --text: #fffaf0;
+  --muted: #bdb49f;
+  --border: rgba(var(--accent-rgb), 0.22);
+  --danger: #ff9292;
   width: min(100%, 560px);
   padding: clamp(22px, 5vw, 38px);
   border: 1px solid var(--border);
   border-radius: 24px;
   background: var(--card);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.25s ease;
+}
+
+.calculator[data-metal="silver"] {
+  --accent: #c9d1d9;
+  --accent-light: #f1f5f9;
+  --accent-rgb: 201, 209, 217;
+}
+
+.metal-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  width: min(100%, 260px);
+  margin: 0 auto 24px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--field);
+}
+
+.metal-option {
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.metal-option.active {
+  background: rgba(var(--accent-rgb), 0.16);
+  color: var(--accent-light);
 }
 
 h1 {
   margin: 0 0 10px;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-size: clamp(1.45rem, 5vw, 2rem);
   text-align: center;
 }
@@ -66,11 +110,11 @@ h1 {
 label {
   display: block;
   margin-bottom: 8px;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-size: 0.93rem;
 }
 
-input, select {
+input {
   width: 100%;
   height: 50px;
   padding: 0 14px;
@@ -79,12 +123,10 @@ input, select {
   outline: none;
   background: var(--field);
   color: var(--text);
-  font: inherit;
   direction: ltr;
 }
 
-select { direction: rtl; }
-input:focus, select:focus { border-color: var(--gold); }
+input:focus { border-color: var(--accent); }
 
 .live-price {
   display: flex;
@@ -94,39 +136,29 @@ input:focus, select:focus { border-color: var(--gold); }
 }
 
 .refresh-button {
-  width: auto;
-  margin: 0;
+  flex: 0 0 auto;
   padding: 7px 10px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: transparent;
-  color: var(--gold-light);
+  color: var(--accent-light);
   font-size: 0.76rem;
-  font-weight: 500;
+  cursor: pointer;
 }
 
-.refresh-button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.price-status {
-  color: var(--muted);
-  font-size: 0.72rem;
-  line-height: 1.5;
-}
-
+.refresh-button:disabled { cursor: wait; opacity: 0.65; }
+.price-status { color: var(--muted); font-size: 0.72rem; line-height: 1.5; }
 .price-status.error-status { color: var(--danger); }
 
-button {
+.calculate-button {
   width: 100%;
   margin-top: 20px;
   padding: 14px 18px;
   border: 0;
   border-radius: 12px;
-  background: linear-gradient(135deg, #f9d77f, #c9942f);
+  background: linear-gradient(135deg, var(--accent-light), var(--accent));
   color: #1b1408;
-  font: 700 1rem "IRANSansX", Tahoma, Arial, sans-serif;
+  font-weight: 750;
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -139,20 +171,12 @@ button:active { transform: translateY(1px); }
   padding: 20px;
   border: 1px solid var(--border);
   border-radius: 16px;
-  background: rgba(243, 198, 95, 0.07);
+  background: rgba(var(--accent-rgb), 0.07);
   text-align: center;
 }
 
-.result span {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--muted);
-}
-
-.result strong {
-  color: var(--gold-light);
-  font-size: clamp(1.45rem, 6vw, 2.15rem);
-}
+.result span { display: block; margin-bottom: 8px; color: var(--muted); }
+.result strong { color: var(--accent-light); font-size: clamp(1.45rem, 6vw, 2.15rem); }
 
 .formula, .note {
   margin: 18px 0 0;
@@ -171,5 +195,6 @@ button:active { transform: translateY(1px); }
 }
 
 @media (max-width: 520px) {
+  #root { padding: 14px; }
   .grid { grid-template-columns: 1fr; }
 }
